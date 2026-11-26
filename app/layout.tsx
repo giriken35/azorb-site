@@ -45,8 +45,8 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'dark',
-  themeColor: '#0f1117',
+  colorScheme: 'light',
+  themeColor: '#f8fafc',
   userScalable: true,
 }
 
@@ -62,8 +62,8 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="ja" className="bg-background">
-      <body className={`${notoSansJP.variable} ${geistMono.variable} font-sans antialiased`}>
+    <html lang="ja" className="bg-background" style={{ backgroundColor: "#f8fafc" }}>
+      <body className={`${notoSansJP.variable} ${geistMono.variable} font-sans antialiased`} style={{ backgroundColor: "#f8fafc" }}>
         <LanguageProvider>
           <div className="ambient-bg" aria-hidden="true" />
           <Header />
