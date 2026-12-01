@@ -4,6 +4,7 @@ export interface NotionProduct {
   description: string
   price: string
   url: string
+  category: string
   lastEditedTime: string
 }
 
@@ -30,6 +31,12 @@ interface NotionPage {
     本番URL?: {
       type?: string
       url?: string | null
+    }
+    カテゴリ?: {
+      type?: string
+      select?: {
+        name?: string | null
+      } | null
     }
   }
 }
@@ -135,6 +142,7 @@ export async function getNotionProducts(): Promise<NotionProduct[]> {
 
       const description = extractPlainText(props?.アイデア詳細?.rich_text)
       const price = extractPlainText(props?.価格設定?.rich_text)
+      const category = props?.カテゴリ?.select?.name?.trim() || "その他"
 
       products.push({
         id: page.id,
@@ -142,6 +150,7 @@ export async function getNotionProducts(): Promise<NotionProduct[]> {
         description,
         price,
         url,
+        category,
         lastEditedTime: page.last_edited_time ?? "",
       })
     }

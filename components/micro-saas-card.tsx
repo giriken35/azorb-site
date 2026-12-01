@@ -5,11 +5,29 @@ interface MicroSaasCardProps {
   product: NotionProduct
 }
 
+const CATEGORY_BADGE_STYLES: Record<string, string> = {
+  "店舗・ビジネス運営": "border-blue-500/25 bg-blue-500/10 text-blue-700",
+  "暮らし・お金・防衛": "border-emerald-500/25 bg-emerald-500/10 text-emerald-700",
+  "クリエイター・EC": "border-purple-500/25 bg-purple-500/10 text-purple-700",
+  "仕事術・ヘルスケア": "border-amber-500/25 bg-amber-500/10 text-amber-700",
+  "開発・AI活用": "border-brand/25 bg-brand/10 text-brand",
+}
+
 export function MicroSaasCard({ product }: MicroSaasCardProps) {
+  const categoryStyle =
+    CATEGORY_BADGE_STYLES[product.category] ??
+    "border-border bg-muted text-muted-foreground"
+
   return (
     <article className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-brand/50 hover:shadow-lg">
       <div>
-        <div className="mb-3 flex items-start justify-between gap-3">
+        <div className="mb-3.5 flex items-center justify-between gap-2">
+          <span
+            className={`inline-flex max-w-[65%] truncate items-center rounded-full border px-2.5 py-1 text-[11px] font-bold tracking-wide ${categoryStyle}`}
+          >
+            {product.category || "その他"}
+          </span>
+
           {product.price ? (
             <span className="inline-flex shrink-0 items-center rounded-full border border-brand/25 bg-brand/10 px-3 py-1 text-xs font-bold tracking-wide text-brand">
               {product.price}
@@ -21,7 +39,7 @@ export function MicroSaasCard({ product }: MicroSaasCardProps) {
           )}
         </div>
 
-        <h3 className="mb-3 text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-brand">
+        <h3 className="mb-3 line-clamp-2 min-h-[3.25rem] text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-brand">
           {product.name}
         </h3>
 

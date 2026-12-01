@@ -1,3 +1,4 @@
+import { Suspense } from "react"
 import type { Metadata } from "next"
 import { getNotionProducts } from "@/lib/notion"
 import { ProductsCatalogView } from "@/components/products-catalog-view"
@@ -11,5 +12,9 @@ export const metadata: Metadata = {
 
 export default async function ProductsPage() {
   const products = await getNotionProducts()
-  return <ProductsCatalogView products={products} />
+  return (
+    <Suspense fallback={<div className="min-h-screen" />}>
+      <ProductsCatalogView products={products} />
+    </Suspense>
+  )
 }
